@@ -22,7 +22,7 @@ combination of SSH keys and configs, GNU screen and a small alias.
 There are tons of documentation on the web about the use of SSH keys and config
 files. If you are unfamiliar with these topics, you can read about SSH keys at
 [http://paulkeck.com/ssh/](http://paulkeck.com/ssh/) and config files at
-[http://nerderati.com/2011/03/simplify-your-life-with-an-ssh-config-file/](http://nerderati.com/2011/03/simplify-your-life-with-an-ssh-config-file/). Since
+[http://nerderati.com/2011/03/simplify-your-life-with-an-ssh-config-file/](https://web.archive.org/web/20140108121209/http://nerderati.com/2011/03/simplify-your-life-with-an-ssh-config-file/). Since
 the main purpose is to show how my tools fit together, I'll just state that
 every virtual server I connect to has a copy of my SSH key, and that I have a
 config file defined with an example snippet shown below:

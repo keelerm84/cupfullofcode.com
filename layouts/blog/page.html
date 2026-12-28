@@ -1,0 +1,25 @@
+{{ define "script" }}
+{{- with resources.Get "js/post.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{ end }}
+{{ define "main" }}
+<div class="wrap section">
+<h1>{{ .Title }}</h1>
+<p class="quiet">{{ .Date.Format "January 2, 2006" }}{{ range .GetTerms "tags" }} <a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+<div class="reading">
+<article class="prose" data-article>
+{{- $old := .Date.Before (now.AddDate (sub 0 site.Params.coldAfterYears) 0 0) }}
+{{- if and $old (ne .Params.cold false) }}
+<p class="cold"><strong>This cup has gone cold.</strong> It was written in {{ .Date.Year }}{{ with .Params.cold }}. {{ . | $.RenderString }}{{ else }}, so some details may be out of date.{{ end }}</p>
+{{- end }}
+{{ .Content }}
+</article>
+<aside data-mug data-minutes="{{ .ReadingTime }}" data-fill="{{ partial "fill.html" . }}">{{ partial "mug.html" . }}<p data-left>{{ .ReadingTime }} minute read</p></aside>
+</div>
+</div>
+<nav class="band-pale" aria-label="More posts"><div class="wrap pager">
+{{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Previous cup</span><strong>{{ .Title }}</strong></a>{{ end }}
+{{- with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Next cup</span><strong>{{ .Title }}</strong></a>{{ end }}
+</div></nav>
+{{ end }}

@@ -1,6 +1,7 @@
 +++
 categories = ["DevOps"]
 tags = ["devops", "hugo", "github"]
+cold = "GitHub has since replaced this workflow syntax, and this site no longer deploys this way."
 title = "Deploying Hugo With Github Actions"
 date = 2018-12-21T00:08:49-05:00
 description = "Automating hugo static site deployments with GitHub Actions"

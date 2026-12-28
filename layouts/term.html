@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="wrap section">
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ len .RegularPages }} post{{ if ne (len .RegularPages) 1 }}s{{ end }} with this tag. <a href="/blog/">See the whole mug shelf</a></p>
+{{ partial "shelf.html" .RegularPages }}
+</div>
+{{ end }}

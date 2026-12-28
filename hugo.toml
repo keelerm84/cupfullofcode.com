@@ -1,0 +1,45 @@
+baseURL = "https://cupfullofcode.com/"
+title = "Cup Full of Code"
+locale = "en-US"
+enableRobotsTXT = true
+capitalizeListTitles = false
+
+[pagination]
+pagerSize = 100
+
+[taxonomies]
+tag = "tags"
+
+# These URLs date back to 2011. Don't change them.
+[permalinks.page]
+blog = "/blog/:year/:month/:day/:title/"
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+noClasses = false
+
+[params]
+author = "Matthew M. Keeler"
+description = "Matthew Keeler on Emacs, Neovim, the terminal, coding agents and building tools."
+intro = "I'm Matthew Keeler. I build SDKs at LaunchDarkly by day, and tools for Emacs, Neovim, the terminal and coding agents the rest of the time."
+mainSections = ["blog"]
+# Reading time, in minutes, that fills a mug to the brim.
+fullCup = 8
+# Posts older than this many years get the "gone cold" banner. Set `cold` in a
+# post's front matter to say something specific in it, or to false to hide it.
+coldAfterYears = 5
+
+[[menus.main]]
+name = "Writing"
+pageRef = "/blog"
+weight = 1
+[[menus.main]]
+name = "About"
+pageRef = "/about"
+weight = 2
+[[menus.main]]
+name = "RSS"
+url = "/index.xml"
+weight = 3

@@ -3,12 +3,13 @@ categories = ["Emacs"]
 tags = ["projectile", "elisp", "emacs"]
 date = 2014-10-06T21:36:39+00:00
 description = "An exercise in defadvice hooks"
+cold = "Projectile now does this for you."
 title = "Invalidate Projectile Cache on Delete"
 +++
 
 [Projectile](https://github.com/bbatsov/projectile) is a staple of my emacs
 configuration.  In my opinion, it is one of the all time best packages
-available, along with [org-mode](https://github.com/jwiegley/org-mode) and
+available, along with [org-mode](https://orgmode.org/) and
 [magit](https://github.com/magit/magit).
 
 One of my most commonly used commands with projectile is helm-projectile.  This

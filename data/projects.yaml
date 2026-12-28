@@ -1,0 +1,6 @@
+# The "What's brewing" section on the home page. It is hidden while this list is
+# empty. The url is optional.
+#
+# - name: Project name
+#   description: One line on what it does.
+#   url: https://github.com/keelerm84/project-name

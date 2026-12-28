@@ -1,0 +1,41 @@
+{{ define "hero" }}
+<div class="wrap hero-row">
+<div>
+<h1>{{ site.Title }}</h1>
+<p>{{ site.Params.intro }}</p>
+</div>
+<svg viewBox="0 0 520 500" role="img" aria-label="A white enamel mug with a few lines of Lisp on it, steaming curly braces">
+<g fill="var(--steam)" class="code-text"><text x="150" y="112" font-size="86" transform="rotate(-8 150 112)">{</text><text x="218" y="76" font-size="62">;</text><text x="272" y="118" font-size="86" transform="rotate(8 272 118)">}</text></g>
+<path d="M372 226C486 206 500 392 362 396" fill="none" stroke="var(--shade)" stroke-width="34"/><path d="M372 226C486 206 500 392 362 396" fill="none" stroke="var(--cup)" stroke-width="22"/>
+<path d="M62 168 84 470Q86 500 116 500H330Q360 500 362 470L384 168Z" fill="var(--cup)"/><path d="M300 168 290 500H330Q360 500 362 470L384 168Z" fill="var(--shade)"/>
+<ellipse cx="223" cy="168" rx="161" ry="34" fill="var(--rim)"/><ellipse cx="223" cy="174" rx="146" ry="25" fill="#3a1d10"/><ellipse cx="190" cy="168" rx="66" ry="9" fill="#6b3a22"/>
+<g class="code-text" font-size="21" fill="var(--print)"><text x="104" y="268">(defun refill ()</text><text x="129" y="302">(while (awake-p)</text><text x="154" y="336">(sip)</text><text x="154" y="370">(write-code)))</text></g>
+<g fill="var(--print)"><circle cx="112" cy="438" r="3"/><circle cx="150" cy="462" r="2"/><circle cx="198" cy="430" r="2.500"/><circle cx="244" cy="468" r="3"/><circle cx="276" cy="424" r="2"/><circle cx="318" cy="452" r="3"/><circle cx="96" cy="222" r="2"/><circle cx="338" cy="232" r="2.500"/></g>
+</svg>
+</div>
+{{ end }}
+{{ define "main" }}
+<section class="wrap section">
+<h2>Full cups</h2>
+<p class="quiet">Longer posts. The fuller the mug, the longer the read.</p>
+<ul class="cups">
+{{- range first 6 (where site.RegularPages "Section" "blog") }}
+<li><a href="{{ .RelPermalink }}">{{ partial "mug.html" . }}<span><strong>{{ .Title }}</strong><span class="quiet">{{ .Date.Format "January 2006" }}, {{ partial "minutes.html" . }}</span></span></a></li>
+{{- end }}
+</ul>
+<p><a class="more" href="/blog/">See the whole mug shelf</a></p>
+</section>
+{{- with (site.GetPage "/sips").RegularPages }}
+<section class="band-coffee"><div class="wrap section">
+<h2>Sips</h2>
+<p>Short notes, no polish. <a href="/sips/">All sips</a></p>
+<div class="three">{{ range first 3 . }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ .Content }}</article>{{ end }}</div>
+</div></section>
+{{- end }}
+{{- with hugo.Data.projects }}
+<section class="wrap section">
+<h2>What's brewing</h2>
+<div class="three">{{ range . }}<div><h3>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3><p>{{ .description }}</p></div>{{ end }}</div>
+</section>
+{{- end }}
+{{ end }}

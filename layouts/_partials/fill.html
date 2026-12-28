@@ -1,0 +1,2 @@
+{{- /* How full a page's mug is, from 0.1 to 1. */ -}}
+{{- return math.Max 0.1 (math.Min 1 (div (float .ReadingTime) site.Params.fullCup)) -}}

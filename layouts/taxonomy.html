@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap section">
+<h1>Tags</h1>
+<p class="tags">{{ range .Pages.ByTitle }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> {{ end }}</p>
+</div>
+{{ end }}

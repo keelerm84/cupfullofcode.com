@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="wrap section">
+<h1>{{ .Title }}</h1>
+{{- $total := 0 }}{{ range .RegularPages }}{{ $total = add $total .ReadingTime }}{{ end }}
+<p class="lede">Everything I've written here since {{ with .RegularPages.ByDate }}{{ (index . 0).Date.Year }}{{ end }}: {{ len .RegularPages }} posts, {{ $total }} minutes if you drink them all in one sitting.</p>
+{{ partial "shelf.html" .RegularPages }}
+</div>
+{{ end }}

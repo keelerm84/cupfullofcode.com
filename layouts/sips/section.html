@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="wrap section">
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Description }}</p>
+{{- range .RegularPages }}
+<article class="sip prose"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p class="quiet">{{ .Date.Format "January 2, 2006" }}</p>{{ .Content }}</article>
+{{- end }}
+</div>
+{{ end }}

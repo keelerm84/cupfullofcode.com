@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="wrap section">
+<h1>{{ .Title }}</h1>
+{{- if eq .Section "sips" }}<p class="quiet">{{ .Date.Format "January 2, 2006" }}</p>{{ end }}
+<article class="prose">{{ .Content }}</article>
+</div>
+{{ end }}
