@@ -104,8 +104,10 @@ h1 + .prose { margin-top: 24px; }
 .prose figure { margin-inline: 0; }
 .prose :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--pale); font: 500 0.86em/1.4 var(--mono); }
 .prose blockquote { margin-inline: 0; padding: 4px 24px; background: var(--pale); border-radius: 10px; }
-.sip { margin-top: 48px; }
-.sip h2 { margin: 0 0 4px; font-size: 28px; }
+.sips { min-width: 0; }
+.sip + .sip { margin-top: 48px; }
+.sip h3:first-child { margin: 0 0 4px; font-size: 28px; }
+.pages { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 56px; }
 .cold { padding: 18px 24px; border-radius: 10px; background: var(--band); color: #fff; }
 .cold a { color: #fff; }
 
