@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+#
+# Test bin/check-draft in a throwaway bare repository, with made-up terms.
+
+set -euo pipefail
+
+check=$(cd "$(dirname "$0")" && pwd)/check-draft
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+export GIT_AUTHOR_NAME=Test GIT_AUTHOR_EMAIL=test@example.com
+export GIT_COMMITTER_NAME=Test GIT_COMMITTER_EMAIL=test@example.com
+
+failed=0
+
+# expect <status> <text in the output> <what is tested> [check-draft arguments]
+expect() {
+  local want=$1 text=$2 name=$3 out status=0
+  shift 3
+  out=$("$check" "$@" 2>&1) || status=$?
+  if [[ $status -eq $want && $out == *"$text"* ]]; then
+    echo "ok   $name"
+  else
+    printf 'FAIL %s\n     wanted status %s and "%s", got status %s:\n%s\n' \
+      "$name" "$want" "$text" "$status" "$out"
+    failed=1
+  fi
+}
+
+terms() { printf '%s\n' "$@" >"$tmp/repo.git/private-terms.txt"; }
+
+n=0
+# Start a new branch from main, in its own worktree.
+fresh() {
+  n=$((n + 1))
+  git -C "$tmp/repo.git" worktree add --quiet -b "${1:-draft-$n}" "$tmp/work-$n" main
+  cd "$tmp/work-$n"
+  mkdir -p content/sips
+}
+
+post() { printf '+++\ntitle = "A post"\ndraft = %s\n+++\n\n%s\n' "$1" "$2"; }
+commit() { git add --all && git commit --quiet --message "${1:-docs: add a post}"; }
+
+git init --quiet --initial-branch=main "$tmp/seed"
+cd "$tmp/seed"
+post false "Zanzibar Freight was here before the branch." >old.md
+commit "docs: start"
+git clone --quiet --bare "$tmp/seed" "$tmp/repo.git"
+
+fresh
+expect 2 "no list of private terms" "a missing list can't pass"
+terms ""
+expect 2 "has no terms" "an empty list can't pass"
+terms "# only a comment" "   " "  # another"
+expect 2 "has no terms" "a list of comments can't pass"
+
+terms "# made-up clients" "" "Zanzibar Freight  # a comment" "quux" "c++lient"
+expect 0 "nothing found" "no changes"
+expect 2 "unknown argument" "an unknown option" --nope
+
+post true "All fine, says git@github.com:someone/thing.git and me@example.com." >content/sips/a.md
+expect 0 "nothing found" "a clean untracked draft"
+commit
+expect 0 "nothing found" "a clean committed draft"
+printf 'Quuxes and requux are other words.\n' >>content/sips/a.md
+expect 0 "nothing found" "a term inside a longer word"
+
+fresh
+post true "We did this for quux." >content/sips/a.md
+expect 1 "content/sips/a.md:6: private term: quux" "a term in an untracked file"
+[[ $(git status --porcelain) == '?? content/' ]] || { echo "FAIL the index was changed"; failed=1; }
+commit
+expect 1 "content/sips/a.md:6: private term: quux" "a term in a commit"
+post true "We did this for someone." >content/sips/a.md
+commit "docs: reword"
+expect 1 ": content/sips/a.md:6: private term: quux" "a term a later commit removed"
+
+fresh
+post true "Fine." >content/sips/a.md
+commit
+post true "QUUX" >content/sips/a.md
+expect 1 "private term: QUUX" "a term in another case, not committed"
+
+fresh
+post true "The zanzibar_freight database." >content/sips/a.md
+expect 1 "private term: zanzibar_freight" "a term written with an underscore"
+
+fresh
+post true "Ask c++lient about it." >content/sips/a.md
+expect 1 "private term: c++lient" "a term with regular expression characters"
+
+fresh
+post true "Fine." >content/sips/quux-notes.md
+expect 1 "name of content/sips/quux-notes.md" "a term in a file name"
+
+fresh
+: >content/sips/quux.png
+expect 1 "name of content/sips/quux.png" "a term in the name of an empty file"
+
+fresh
+printf '++ quux\n' >content/sips/a.md
+expect 1 "content/sips/a.md:1: private term" "an added line that looks like a header"
+
+fresh
+post true "Fine." >content/sips/a.md
+commit "docs: what we did for Quux"
+expect 1 "message of commit" "a term in a commit message"
+
+fresh scry/post-zanzibar-freight-notes
+expect 1 "branch name: private term: zanzibar-freight" "a term in the branch name"
+
+fresh
+post true "Write to someone@corp.test." >content/sips/a.md
+expect 1 "email address: someone@corp.test" "an email address"
+
+fresh
+post true "It's in /home/someone/code." >content/sips/a.md
+expect 1 "home path: /home/someone" "a home path"
+
+fresh
+post false "TODO(matthew): why did you switch?" >content/sips/a.md
+expect 0 "nothing found" "a TODO is fine in a draft"
+expect 1 "content/sips/a.md:6: unanswered TODO" "a TODO can't be published" --publish
+
+fresh
+post true "Fine." >content/sips/a.md
+expect 0 "nothing found" "draft = true is fine in a draft"
+expect 1 "content/sips/a.md:3: still a draft" "a draft can't be published" --publish
+post false "Set \`draft\` like this:
+
+draft = true" >content/sips/a.md
+expect 0 "nothing found" "a finished post, even one about drafts" --publish
+
+fresh
+git -C "$tmp/repo.git" update-ref refs/remotes/origin/main main
+git -C "$tmp/repo.git" update-ref -d refs/heads/main
+expect 0 "nothing found" "origin/main without a local main"
+git -C "$tmp/repo.git" update-ref -d refs/remotes/origin/main
+expect 2 "neither origin/main nor main" "nothing to compare with"
+
+exit "$failed"

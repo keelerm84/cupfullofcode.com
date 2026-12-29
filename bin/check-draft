@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+#
+# Check what this branch would make public, before it's pushed.
+#
+#   bin/check-draft            private terms, email addresses and home paths
+#   bin/check-draft --publish  also leftover TODO(matthew) lines and draft = true
+#
+# It reads every line the branch adds (in each commit, and in files that
+# aren't committed yet), the names of changed files, the commit messages and
+# the branch name.
+#
+# Private terms live in private-terms.txt in the shared git directory, which
+# can't be committed. One per line, # for comments. Terms match whole words in
+# any case, and spaces, hyphens and underscores in them are interchangeable.
+#
+# Exit status: 0 clean, 1 something was found, 2 the check couldn't run.
+
+set -euo pipefail
+
+die() {
+  printf 'check-draft: %s\n' "$*" >&2
+  exit 2
+}
+
+publish=
+case "${1-}" in
+  '') ;;
+  --publish) publish=1 ;;
+  *) die "unknown argument: $1 (the only option is --publish)" ;;
+esac
+
+top=$(git rev-parse --show-toplevel) || die "run this inside a worktree"
+cd "$top"
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+terms=$common/private-terms.txt
+
+[[ -r $terms ]] || die "there's no list of private terms.
+Create $terms with one term per line: clients,
+private projects, people and hostnames that must never be published."
+
+base=
+for ref in origin/main main; do
+  if git rev-parse --verify --quiet "$ref^{commit}" >/dev/null; then
+    base=$(git merge-base HEAD "$ref") || die "HEAD shares no history with $ref"
+    break
+  fi
+done
+[[ -n $base ]] || die "found neither origin/main nor main to compare with"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# Work on a copy of the index with untracked files marked as added, so that
+# git diff shows them like any other change. The real index isn't touched.
+index=$(git rev-parse --path-format=absolute --git-path index)
+if [[ -e $index ]]; then cp "$index" "$tmp/index"; fi
+export GIT_INDEX_FILE=$tmp/index
+git add --intent-to-add -- .
+
+diff_opts=(--unified=0 --no-color --no-ext-diff --no-textconv --no-renames
+  --src-prefix=a/ --dst-prefix=b/)
+
+git -c core.quotePath=false diff "${diff_opts[@]}" "$base" >"$tmp/diff"
+git -c core.quotePath=false log --reverse --patch --format='commit %h' \
+  "${diff_opts[@]}" "$base..HEAD" >"$tmp/log"
+git log --reverse --format='commit %h%n%B' "$base..HEAD" >"$tmp/messages"
+git -c core.quotePath=false diff --name-only --no-renames "$base" >"$tmp/names"
+git symbolic-ref --quiet --short HEAD >"$tmp/branch" || true # detached: no name
+git diff --name-only --no-renames --diff-filter=d -z "$base" -- content >"$tmp/content"
+
+status=0
+perl - "$terms" "$tmp" "$publish" <<'PERL' || status=$?
+use strict;
+use warnings;
+use Encode qw(decode);
+binmode STDOUT, ':encoding(UTF-8)';
+
+my ($terms_file, $tmp, $publish) = @ARGV;
+
+sub fatal { print STDERR "check-draft: $_[0]\n"; exit 2 }
+
+sub lines {
+    my ($path) = @_;
+    open my $fh, '<:raw', $path or fatal("can't read $path: $!");
+    my @lines = map { s/\r?\n\z//r } <$fh>;
+    close $fh;
+    return map { decode('UTF-8', $_) } @lines;
+}
+
+my @terms;
+for (lines($terms_file)) {
+    s/(?:^|\s)#.*//;
+    my @words = grep { length } split /[-_\s]+/;
+    push @terms, join '[-_\s]+', map { quotemeta } @words if @words;
+}
+fatal("$terms_file has no terms in it.\nAdd one per line, or the check would pass without checking anything.")
+    unless @terms;
+my $any = join '|', @terms;
+my $private = qr/(?<![\p{L}\p{N}])(?:$any)(?![\p{L}\p{N}])/i;
+my $email = qr/[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.\p{L}{2,}/;
+my $home = qr{(?<![\w.~-])/(?:home|Users)/[\w.-]+};
+
+my (%seen, $found);
+
+sub report {
+    my ($where, $problem) = @_;
+    return if $seen{"$where\0$problem"}++;
+    print "$where: $problem\n";
+    $found = 1;
+}
+
+sub check {
+    my ($where, $text) = @_;
+    report($where, "private term: $1") while $text =~ /($private)/g;
+    report($where, "home path: $1") while $text =~ /($home)/g;
+    while ($text =~ /($email)/g) {
+        my $address = $1;
+        # git@github.com is an SSH remote; the rest can't belong to anyone.
+        next if $address =~ /^(?:git\@github\.com|no-?reply\@.*|.*[@.]example\.(?:com|org|net))\z/i;
+        report($where, "email address: $address");
+    }
+}
+
+# Check the added lines of a patch. Counting each hunk's lines tells content
+# such as a "+++" front matter fence from the patch's own headers.
+sub check_patch {
+    my ($path) = @_;
+    my ($commit, $file, $line, $old, $new) = ('', '', 0, 0, 0);
+    for (lines($path)) {
+        if ($old > 0 || $new > 0) {
+            if (s/^\+//) {
+                check("$commit$file:$line", $_);
+                $line++;
+                $new--;
+            }
+            elsif (/^-/) { $old-- }
+            next;
+        }
+        if (/^commit (\S+)\z/) { $commit = "commit $1: " }
+        elsif (m{^\+\+\+ "?(?:b/)?(.*?)"?\t?\z}) {
+            $file = $1;
+            check("${commit}name of $file", $file) if $file ne '/dev/null';
+        }
+        elsif (/^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/) {
+            ($old, $line, $new) = ($1 // 1, $2, $3 // 1);
+        }
+        # Binary and empty files have no +++ line.
+        elsif (m{^diff --git .* "?b/(.*?)"?\z}) { check("${commit}name of $1", $1) }
+    }
+}
+
+check_patch("$tmp/diff");
+check_patch("$tmp/log");
+check("name of $_", $_) for lines("$tmp/names");
+check("branch name", $_) for lines("$tmp/branch");
+
+my $commit = '';
+for (lines("$tmp/messages")) {
+    if (/^(commit [0-9a-f]+)\z/) { $commit = $1; next }
+    check("message of $commit", $_);
+}
+
+if ($publish) {
+    open my $fh, '<:raw', "$tmp/content" or fatal("can't read the changed files: $!");
+    my @files = do { local $/ = "\0"; map { s/\0\z//r } <$fh> };
+    for my $file (@files) {
+        my ($n, $fence) = (0, '');
+        my $name = decode('UTF-8', $file);
+        for (lines($file)) {
+            $n++;
+            report("$name:$n", 'unanswered TODO(matthew)') if /TODO\(matthew\)/i;
+            if ($n == 1 && /^(\+\+\+|---)\s*\z/) { $fence = $1; next }
+            next unless $fence;
+            if (/^\Q$fence\E\s*\z/) { $fence = ''; next }
+            report("$name:$n", 'still a draft') if /^\s*draft\s*[=:]\s*true\b/i;
+        }
+    }
+}
+
+exit($found ? 1 : 0);
+PERL
+
+case $status in
+  0) echo "check-draft: nothing found" ;;
+  1) echo "check-draft: fix these, and amend any commit they're in" >&2 ;;
+  *) echo "check-draft: the check didn't finish" >&2; status=2 ;;
+esac
+exit "$status"

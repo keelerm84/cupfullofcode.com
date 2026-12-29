@@ -1,0 +1,29 @@
+# The weekly scry schedule that looks for ideas and starts a draft.
+# Installed by appending it to ~/.config/scry/local.toml (see README.md).
+
+[[schedules]]
+name = "blog-ideas"
+when = "sun 17:00"
+action = "spawn"
+dir = "~/code/keelerm84/cupfullofcode.com.git"
+prompt = """
+Look for blog ideas in this week's public commits, then start a draft for one idea. Work quietly: Matthew only needs to hear from you if something fails.
+
+This directory is a bare repository with no checkout. Read the blog's rules first, and follow its privacy rules in everything you write:
+git fetch origin main && git show FETCH_HEAD:CLAUDE.md
+
+An idea is a todo in the scry project "Cup Full of Code" whose title starts with "Post: " or "Sip: ". Ignore every other todo. Get the project's id from `scry projects --json` and the todos from `scry todo --all --json`, which includes completed ones.
+
+1. Capture ideas.
+   - List the git repositories in ~/.homesick/repos and ~/code/keelerm84 and get each one's GitHub name from its origin remote. Run `gh repo view <owner/name> --json visibility` on each. Use only those that say PUBLIC; skip any whose visibility you can't read.
+   - For those, read Matthew's commits from the past 8 days on GitHub, so that only work he has pushed counts: `gh api --paginate "repos/<owner/name>/commits?author=keelerm84&since=<8 days ago, like 2026-01-31T00:00:00Z>"`. Read the diff of any that look interesting.
+   - Look for a gotcha that took a while, a tool trick, or a decision with a general lesson. Routine changes aren't ideas. Capture at most three; none is fine.
+   - Compare with every idea already there. A completed one was written or turned down, so don't raise it again.
+   - Capture each with `scry capture -p "Cup Full of Code" "Sip: <title>" -d "<description>"` (or "Post: "). Describe the point, what happened, and links to the public commits. The title becomes a public branch name.
+
+2. Start one draft.
+   - Run `scry factory runs --json`. If two or more runs whose factory is "blog" are listed, start nothing: Matthew has enough waiting.
+   - Otherwise take the oldest idea (by created_at) that is open and whose auto field is missing or empty. If there is one, run `scry factory run --todo <id> --factory blog --dir ~/code/keelerm84/cupfullofcode.com.git`
+
+3. Finish. If something failed, call needs_attention and say what. Otherwise call nothing_for_user, then close_work_item for this session's own work item.
+"""

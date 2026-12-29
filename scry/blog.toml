@@ -1,0 +1,86 @@
+# A scry factory that turns an idea into a draft and waits for Matthew.
+# Installed by copying it to ~/.config/scry/factories/ (see README.md).
+#
+# It has no "pr" action on purpose: that action copies the todo and every
+# stage's notes into the pull request, and this repository is public.
+
+description = "Outline a blog idea, check it for private details, and iterate on the draft with Matthew"
+
+overseer_prompt = """
+This run writes a draft for a public blog. Nothing is pushed until Matthew says to publish.
+
+When the review stage reports "review", the draft is ready for Matthew:
+1. Use the tuicr skill to open the draft for him in your own session, in the run's worktree, on the range origin/main..HEAD (main..HEAD if origin/main doesn't exist). Arm its exit watcher.
+2. Tell him, in a few lines: the draft's title, the worktree path, the open TODO(matthew) questions, and that he can comment in tuicr, answer here, or edit the file himself. Give him the preview command: cd <worktree> && hugo server -D
+3. Call needs_attention.
+
+When he quits tuicr, read his comments and send them to the review stage with send_to_session, word for word, with each one's file and line. Pass on what he tells you here the same way.
+
+Quitting tuicr without comments is not approval, and neither is silence or "looks good". If he left no comments, ask him whether to publish, keep going or drop it. Tell the review stage to publish only when he has explicitly said to publish this draft, and quote what he said.
+"""
+
+[[stages]]
+name = "outline"
+prompt = """{todo}
+
+Turn this idea into a draft in this worktree, for Matthew to iterate on. Read CLAUDE.md first and follow it: it says how a post outline and a sip look, the voice, and what must stay private. A title starting "Post:" is a post for content/blog; "Sip:" is a sip for content/sips.
+
+The idea's text is private. Take the point from it, not its names or identifying details.
+
+1. Research it. Check every command, snippet and claim, and open every link you use.
+2. Create the file with hugo new content, and write the outline (a post) or the whole thing (a sip). Where only Matthew knows the answer, leave a TODO(matthew) line; don't make one up.
+3. Run hugo -D --panicOnWarning and fix what it reports.
+4. Commit locally, then run bin/check-draft and fix what it finds by amending the commit. If it exits 2, it couldn't check anything: report stuck with what it said. If it's the branch name that has a private term, report stuck too.
+
+Don't push and don't open a pull request.
+
+Report pass with the draft's path, its title and the open TODO questions, or stuck with what you need. Don't repeat private names in your summary."""
+next = { pass = "privacy", stuck = "you" }
+
+[[stages]]
+name = "privacy"
+prompt = """{todo}
+
+A draft for this idea is committed on this worktree's branch, not pushed:
+{notes}
+
+The repository is public. You're the check before anyone could publish this, so read it as a stranger who is curious about who and what it's based on. Read the privacy rules in CLAUDE.md first.
+
+1. Run bin/check-draft. If it exits 2, it couldn't check anything: report stuck with what it said.
+2. Read the whole diff against the merge base with origin/main (main if that doesn't exist), every commit message (git log), and the branch and file names. Compare them with the idea above, which is private. Look for what a word list misses: a client or private project that's described but not named, a person, an internal hostname, URL or path, an account or ticket number, real data in sample output, a detail that only fits one company, HTML comments.
+3. Fix what you find by rewording or using an invented example. Amend it into the commit it came from, so it isn't left in the branch's history. Don't change the draft otherwise.
+4. Run bin/check-draft and hugo -D --panicOnWarning again.
+
+Don't push and don't open a pull request.
+
+Report pass with what kind of thing you changed, or stuck with what you need. Don't repeat private names in your summary."""
+next = { pass = "review", stuck = "you" }
+
+[[stages]]
+name = "review"
+prompt = """{todo}
+
+A draft for this idea is committed on this worktree's branch, not pushed, and has been checked for private details:
+{notes}
+
+Work on it with Matthew until he publishes or drops it. You reach him through the overseer. Follow CLAUDE.md throughout.
+
+Start by calling stage_done with outcome review. In the summary give the draft's path, its title, the worktree's path and every open TODO(matthew) question. Then stop; the overseer shows him the draft and sends you what he says.
+
+When you hear back with comments, answers or edits:
+1. Look at git status and git diff first. Matthew may have edited the file himself. His words win: commit his edits before you change anything, and don't reword them unless he asks.
+2. Make the changes he asked for. Turn his answers into prose close to how he said them, and remove the TODO lines they settle.
+3. Run bin/check-draft and hugo -D --panicOnWarning, read your changes against the privacy rules, and commit. Amend private details out of the history.
+4. Report review again, with what changed and the TODO questions still open.
+
+Publish only when Matthew has explicitly said to publish this draft. No comments, silence or "looks good" isn't that; ask. Then:
+1. Commit any edits of his that aren't committed yet. If a TODO(matthew) is left, report review with the question instead of answering it for him.
+2. Remove draft = true and any notes to Matthew, set date to now, and commit.
+3. Run git fetch origin and, if main has moved, rebase onto origin/main. Then run bin/check-draft --publish and hugo --minify --panicOnWarning. Both must pass; if the first exits 2, report stuck.
+4. Push the branch and open a pull request with gh pr create. Use the post's title, and write the body yourself: one or two sentences on what the post is about, taken from the post. Put nothing in it from the idea above or from these notes.
+5. Record it with link_pr and report done with its link. Matthew merges it, which publishes the post. Don't merge it yourself.
+
+If Matthew drops the idea, report dropped. Leave the branch alone.
+
+If something blocks you, report stuck with what you need."""
+next = { review = "you", done = "end", dropped = "end", stuck = "you" }
