@@ -1,0 +1,21 @@
+{{- /* "> [!TIP]" and "> [!WARNING]" are callouts. "> [!QUOTE] Name" is a quote with its source. */ -}}
+{{- if eq .AlertType "tip" -}}
+<div class="shot">
+<svg viewBox="0 0 64 60" aria-hidden="true"><path class="steam" d="M21 17c-5-5 5-8 0-14M33 17c-5-5 5-8 0-14"/><path class="cup" d="M44 28C59 25 58 44 41 43"/><path class="fill" d="M10 23H44L41 43Q40 49 34 49H20Q14 49 13 43Z"/><path class="coffee" d="M14 27H40L39.3 32H14.7Z"/><path class="cup" d="M5 56H49"/></svg>
+<div><strong>{{ .AlertTitle | default "Extra shot" }}</strong>
+{{ .Text }}</div>
+</div>
+{{- else if eq .AlertType "warning" -}}
+<div class="shot">
+<svg viewBox="0 0 64 60" aria-hidden="true"><path class="coffee" d="M8 57H50C58 57 57 51 50 51 44 51 40 49 33 51 27 52 23 49 17 50 8 49 2 57 8 57Z"/><path class="coffee" d="M9 35C5 41 4 43 4 45A4.5 4.5 0 0 0 13 45C13 43 12 41 9 35Z"/><g transform="translate(9 -8) rotate(-38 27 36) scale(.92)"><path class="cup" d="M43 28C58 25 57 44 40 43"/><path class="fill" d="M9 22H45L41 44Q40 50 34 50H20Q14 50 13 44Z"/><ellipse class="lip" cx="27" cy="22" rx="18" ry="6"/><ellipse class="coffee" cx="27" cy="22" rx="13.5" ry="3"/></g></svg>
+<div><strong>{{ .AlertTitle | default "Watch the spill" }}</strong>
+{{ .Text }}</div>
+</div>
+{{- else if eq .AlertType "quote" -}}
+<figure class="quote">
+<blockquote>{{ .Text }}</blockquote>
+{{ with .AlertTitle }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end }}

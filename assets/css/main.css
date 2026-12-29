@@ -111,8 +111,21 @@ h1 + .prose { margin-top: 24px; }
 .prose h2, .prose h3 { margin-block: 40px 12px; font-size: 32px; font-weight: 800; }
 .prose h3 { font-size: 26px; }
 .prose figure { margin-inline: 0; }
+.prose figcaption { margin-top: 8px; color: var(--quiet); font-size: 16px; }
 .prose :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--pale); font: 500 0.86em/1.4 var(--mono); }
 .prose blockquote { margin-inline: 0; padding: 4px 24px; background: var(--pale); border-radius: 10px; }
+.prose .quote { position: relative; margin-block: 32px; padding-left: 76px; }
+.prose .quote::before { content: "\201C"; position: absolute; left: 0; top: 0; color: var(--plank); font: 800 120px/0.8 var(--head); }
+.prose .quote blockquote { margin: 0; padding: 0; background: none; font-size: 22px; line-height: 1.5; }
+.prose .quote p { margin: 0; }
+.shot { display: flex; align-items: flex-start; gap: 20px; padding: 20px 24px; border-radius: 10px; background: var(--pale); }
+.shot svg { flex: none; width: 64px; }
+.shot strong { font: 800 22px/1.2 var(--head); }
+.shot p { margin: 4px 0 0; }
+.shot :is(.steam, .cup) { fill: none; stroke: var(--link); stroke-width: 4; stroke-linecap: round; }
+.shot .steam { stroke-width: 3; }
+.shot :is(.fill, .lip) { fill: var(--link); }
+.shot .coffee { fill: var(--brew); }
 .sips { min-width: 0; }
 .sip + .sip { margin-top: 48px; }
 .sip h3:first-child { margin: 0 0 4px; font-size: 28px; }
