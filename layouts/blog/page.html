@@ -15,7 +15,8 @@
 {{- end }}
 {{ .Content }}
 </article>
-<aside data-mug data-minutes="{{ .ReadingTime }}" data-fill="{{ partial "fill.html" . }}">{{ partial "mug.html" . }}<p data-left>{{ .ReadingTime }} minute read</p></aside>
+<aside><div class="left" data-mug data-minutes="{{ .ReadingTime }}" data-fill="{{ partial "fill.html" . }}">{{ partial "mug.html" . }}<p data-left>{{ .ReadingTime }} minute read</p></div>
+{{ partial "tortugas.html" . }}</aside>
 </div>
 </div>
 <nav class="band-pale" aria-label="More posts"><div class="wrap pager">

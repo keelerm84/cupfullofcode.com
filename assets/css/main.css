@@ -91,9 +91,15 @@ button { min-height: 44px; font: 600 16px/1 Figtree, system-ui, sans-serif; curs
 
 .reading { display: flex; align-items: flex-start; gap: 72px; margin-top: 36px; }
 .reading article { flex: 0 1 720px; width: 100%; }
-.reading aside { flex: none; position: sticky; top: 32px; }
-.reading aside .mug { width: 200px; }
-.reading aside p { margin: 14px 0 0; font: 500 24px/1.2 var(--head); }
+.reading aside { flex: none; width: 280px; position: sticky; top: 24px; }
+.left { margin-bottom: 28px; }
+.left .mug { width: 170px; }
+.left p { margin: 12px 0 0; font: 500 24px/1.2 var(--head); }
+.tortugas { display: block; padding: 18px 20px 20px; border-radius: 12px; background: var(--field); color: var(--on); font-size: 16px; line-height: 1.45; text-decoration: none; }
+.tortugas img { display: block; width: 100%; }
+.tortugas strong { display: block; margin: 14px 0 6px; font: 800 21px/1.15 var(--head); }
+.tortugas b { display: block; margin-top: 10px; text-decoration: underline; }
+.tortugas:hover b { text-decoration-thickness: 2px; }
 .tag { margin-left: 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 20px; }
 
@@ -149,11 +155,14 @@ h1 + .prose { margin-top: 24px; }
 .drips { fill: #6b3a22; }
 
 @media (max-width: 860px) {
-  .reading { flex-direction: column-reverse; gap: 24px; }
+  .reading { flex-direction: column; gap: 24px; }
   .reading article { flex: none; }
-  .reading aside { position: static; display: flex; align-items: center; gap: 18px; }
-  .reading aside .mug { width: 72px; }
-  .reading aside p { margin: 0; }
+  /* The mug goes above the post and the Tortugas card below it. */
+  .reading aside { display: contents; }
+  .left { order: -1; display: flex; align-items: center; gap: 18px; margin: 0; }
+  .left .mug { width: 72px; }
+  .left p { margin: 0; }
+  .tortugas { max-width: 420px; }
   .year { grid-template-columns: 1fr; gap: 16px; }
   .shelf { grid-template-columns: 1fr 1fr; }
   .shelf li:last-child:nth-child(n) { grid-column: auto; }

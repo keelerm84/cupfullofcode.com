@@ -2,6 +2,10 @@
 <div class="wrap section">
 <h1>{{ .Title }}{{ partial "draft.html" . }}</h1>
 {{- if eq .Section "sips" }}<p class="quiet">{{ .Date.Format "January 2, 2006" }}</p>{{ end }}
+{{- if .Params.callout }}
+<div class="reading"><article class="prose">{{ .Content }}</article><aside>{{ partial "tortugas.html" . }}</aside></div>
+{{- else }}
 <article class="prose">{{ .Content }}</article>
+{{- end }}
 </div>
 {{ end }}
