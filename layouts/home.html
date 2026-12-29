@@ -4,14 +4,32 @@
 <h1>{{ site.Title }}</h1>
 <p>{{ site.Params.intro }}</p>
 </div>
-<svg viewBox="0 0 520 500" role="img" aria-label="A white enamel mug with a few lines of Lisp on it, steaming curly braces">
+<svg viewBox="0 0 520 500" role="img" aria-label="A pink enamel mug with a few lines of code on it, steaming curly braces">
 <g fill="var(--steam)" class="code-text"><text x="150" y="112" font-size="86" transform="rotate(-8 150 112)">{</text><text x="218" y="76" font-size="62">;</text><text x="272" y="118" font-size="86" transform="rotate(8 272 118)">}</text></g>
 <path d="M372 226C486 206 500 392 362 396" fill="none" stroke="var(--shade)" stroke-width="34"/><path d="M372 226C486 206 500 392 362 396" fill="none" stroke="var(--cup)" stroke-width="22"/>
 <path d="M62 168 84 470Q86 500 116 500H330Q360 500 362 470L384 168Z" fill="var(--cup)"/><path d="M300 168 290 500H330Q360 500 362 470L384 168Z" fill="var(--shade)"/>
 <ellipse cx="223" cy="168" rx="161" ry="34" fill="var(--rim)"/><ellipse cx="223" cy="174" rx="146" ry="25" fill="#3a1d10"/><ellipse cx="190" cy="168" rx="66" ry="9" fill="#6b3a22"/>
-<g class="code-text" font-size="21" fill="var(--print)"><text x="112" y="268">while awake() do</text><text x="137" y="302">sip()</text><text x="137" y="336">write_code()</text><text x="112" y="370">end</text></g>
+<g class="code-text" font-size="21" fill="var(--print)" data-code>
+{{- range $i, $snippet := hugo.Data.mug }}
+<g{{ if $i }} display="none"{{ end }}>
+{{- range $n, $line := split (strings.TrimSpace .code) "\n" }}
+{{- $text := strings.TrimLeft " " $line }}
+{{- $indent := sub (len $line) (len $text) -}}
+<text x="{{ add 104 (mul 12.6 $indent) }}" y="{{ add 268 (mul 34 $n) }}">{{ $text }}</text>
+{{- end -}}
+</g>
+{{- end }}
+</g>
 <g fill="var(--print)"><circle cx="112" cy="438" r="3"/><circle cx="150" cy="462" r="2"/><circle cx="198" cy="430" r="2.500"/><circle cx="244" cy="468" r="3"/><circle cx="276" cy="424" r="2"/><circle cx="318" cy="452" r="3"/><circle cx="96" cy="222" r="2"/><circle cx="338" cy="232" r="2.500"/></g>
 </svg>
+{{- /* Inline, so the mug is settled before the first paint. */}}
+<script>
+{
+  const snippets = document.querySelectorAll("[data-code] > g");
+  const pick = Math.floor(Math.random() * snippets.length);
+  snippets.forEach((g, i) => g.setAttribute("display", i === pick ? "inline" : "none"));
+}
+</script>
 </div>
 {{ end }}
 {{ define "main" }}

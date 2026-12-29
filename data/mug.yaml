@@ -1,0 +1,44 @@
+# The code on the home page mug. Each load shows one of these at random; without
+# JavaScript it's always the first. Keep each to 4 lines of 20 characters.
+- name: Lisp
+  code: |
+    (defun refill ()
+      (while (awake-p)
+        (sip)
+        (write-code)))
+- name: Lua
+  code: |
+    while awake() do
+      sip()
+      write_code()
+    end
+- name: Go
+  code: |
+    for awake() {
+      sip()
+      writeCode()
+    }
+- name: Rust
+  code: |
+    while awake() {
+      sip();
+      write_code();
+    }
+- name: Python
+  code: |
+    while awake():
+      sip()
+      write_code()
+    sleep()
+- name: PHP
+  code: |
+    while ($me->awake) {
+      $me->sip();
+      $me->writeCode();
+    }
+- name: Shell
+  code: |
+    while awake; do
+      sip
+      write_code
+    done
