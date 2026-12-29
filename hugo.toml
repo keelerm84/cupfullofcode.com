@@ -23,7 +23,7 @@ noClasses = false
 [params]
 author = "Matthew M. Keeler"
 description = "Matthew Keeler on Emacs, Neovim, the terminal, coding agents and building tools."
-intro = "I'm Matthew Keeler. I build SDKs at LaunchDarkly by day, and tools for Emacs, Neovim, the terminal and coding agents the rest of the time."
+intro = "Full cups and small sips of Emacs, Neovim, the terminal and code."
 mainSections = ["blog"]
 # Reading time, in minutes, that fills a mug to the brim.
 fullCup = 8
