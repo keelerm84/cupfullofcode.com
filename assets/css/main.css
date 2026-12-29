@@ -55,6 +55,11 @@ button { min-height: 44px; font: 600 16px/1 Figtree, system-ui, sans-serif; curs
 .top nav a { padding-block: 9px; }
 .top nav [aria-current] { text-decoration-thickness: 3px; }
 .top .brand { flex: 1 1 260px; display: flex; align-items: center; gap: 12px; font: 800 26px/1 var(--head); text-decoration: none; }
+.theme { width: 44px; margin: 0 -10px 0 auto; padding: 10px; border: 0; background: none; color: inherit; }
+.theme svg { display: block; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The icon is the theme you'd switch to. */
+.theme .moon { stroke: light-dark(currentColor, transparent); }
+.theme .sun { stroke: light-dark(transparent, currentColor); }
 .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 48px; }
 .hero-row > div { flex: 1 1 380px; align-self: center; padding-block: 24px 56px; }
 .hero h1 { font-size: clamp(52px, 8vw, 104px); line-height: 0.95; }

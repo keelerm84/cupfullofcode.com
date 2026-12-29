@@ -21,6 +21,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
 <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Runs before the first paint, so a saved theme doesn't flash the other one.
+try { document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? ""; } catch {}
+</script>
 {{- with resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
@@ -40,6 +44,27 @@
 <a href="/sips/">Sips</a>
 {{- end }}
 {{- end }}
+<button class="theme" type="button" aria-label="Switch between light and dark" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></svg>
+</button>
+<script>
+{
+  const button = document.querySelector(".theme");
+  const root = document.documentElement.style;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const os = system.matches ? "dark" : "light";
+    const next = (root.colorScheme || os) === "dark" ? "light" : "dark";
+    // Going back to the system's theme follows the system again.
+    root.colorScheme = next === os ? "" : next;
+    try {
+      if (next === os) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
+    } catch {}
+  });
+}
+</script>
 </nav>
 {{- block "hero" . }}{{ end }}
 </header>
