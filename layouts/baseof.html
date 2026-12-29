@@ -29,6 +29,9 @@ try { document.documentElement.style.colorScheme = localStorage.getItem("theme")
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
 {{- block "script" . }}{{ end }}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="https://cupfullofcode.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}
 </head>
 <body{{ if eq .Kind "404" }} class="lost"{{ end }}>
 <a class="skip" href="#main">Skip to content</a>
