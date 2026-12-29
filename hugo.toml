@@ -21,7 +21,6 @@ unsafe = true
 noClasses = false
 
 [params]
-author = "Matthew M. Keeler"
 description = "Matthew Keeler on Neovim, Emacs, the terminal, coding agents and building tools."
 intro = "Full cups and small sips of Neovim, Emacs, the terminal and code."
 mainSections = ["blog"]
