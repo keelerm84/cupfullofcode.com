@@ -37,9 +37,11 @@ ssh-keygen -t ed25519 -f ~/.ssh/cupfullofcode-deploy
 The public key (cupfullofcode-deploy.pub) needs to be saved as a write-enabled
 deployment key.
 
-The private key (cupfullofcode-deploy) needs to be saved as a secret. NOTE:
-Make sure you name the secret GH\_ACTION\_DEPLOY\_KEY. We will need to
-reference this later.
+The private key (cupfullofcode-deploy) needs to be saved as a secret.
+
+> [!WARNING]
+> Make sure you name the secret GH\_ACTION\_DEPLOY\_KEY. We will need to
+> reference this later.
 
 ### Dockerfile
 

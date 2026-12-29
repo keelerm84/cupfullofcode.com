@@ -54,9 +54,10 @@ efficient is that?
 
 {{< figure src="/images/blog/efficient-command-line-navigation/home-transpose-end.gif" >}}
 
-A quick note about transpose. Vim users beware. This shifting behavior is
-different than what you normally experience when issuing `xp` in command mode,
-which swaps the character under the cursor to the right.
+> [!WARNING]
+> Vim users, transpose's shifting behavior is different than what you normally
+> experience when issuing `xp` in command mode, which swaps the character under
+> the cursor to the right.
 
 What about if the error you made is towards the beginning, but isn't at the
 first character? Once you've navigated to the beginning of the command with

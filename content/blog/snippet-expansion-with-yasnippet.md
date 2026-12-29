@@ -82,10 +82,12 @@ The `$N` values will act as tab stops for your cursor when the snippet is
 expanded. This means, after expansion, my cursor will stop at `$1`, allowing me
 to specify a value of my choosing. As I successively hit `TAB`, I will move
 through the other tab stops, in numerical order. Upon exiting the expansion, my
-cursor will end at `$0`, which is a special `$N` type marker. It should be
-noted that each of the tab stops can also be defined with default values, using
-the syntax `${N:default value}`. If the defined default value is sufficient,
-you can simply tab past it and continue on your way.
+cursor will end at `$0`, which is a special `$N` type marker.
+
+> [!TIP]
+> Each of the tab stops can also be defined with default values, using the
+> syntax `${N:default value}`. If the defined default value is sufficient, you
+> can simply tab past it and continue on your way.
 
 ## Mirrored Fields
 

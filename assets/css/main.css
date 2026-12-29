@@ -130,8 +130,16 @@ h1 + .prose { margin-top: 24px; }
 .sip + .sip { margin-top: 48px; }
 .sip h3:first-child { margin: 0 0 4px; font-size: 28px; }
 .pages { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 56px; }
-.cold { padding: 18px 24px; border-radius: 10px; background: var(--band); color: #fff; }
+.cold { display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 10px; background: var(--band); color: #fff; }
 .cold a { color: #fff; }
+.cold svg { flex: none; width: 64px; }
+.cold p { margin: 0; }
+.cold .cup { fill: none; stroke: var(--field); stroke-width: 4; stroke-linecap: round; }
+.cold .snow { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; opacity: .8; }
+.cold .fill { fill: var(--field); }
+.cold .scarf { fill: #e0406f; }
+.cold .tail { fill: var(--cup); }
+.cold .stripe { fill: none; stroke: #fff; stroke-width: 2; }
 
 .highlight { position: relative; border-radius: 10px; background: var(--band); color: #fff; }
 .highlight pre { margin: 0; padding: 22px 20px; overflow-x: auto; background: none; font: 400 15px/1.6 var(--mono); tab-size: 4; }

@@ -11,7 +11,10 @@
 <article class="prose" data-article>
 {{- $old := .Date.Before (now.AddDate (sub 0 site.Params.coldAfterYears) 0 0) }}
 {{- if and $old (ne .Params.cold false) }}
-<p class="cold"><strong>This cup has gone cold.</strong> It was written in {{ .Date.Year }}{{ with .Params.cold }}. {{ . | $.RenderString }}{{ else }}, so some details may be out of date.{{ end }}</p>
+<div class="cold">
+<svg viewBox="0 0 64 60" aria-hidden="true"><path class="snow" d="M9 6.5L9 15.5M12.9 8.8L5.1 13.2M12.9 13.2L5.1 8.8M27.8 2.9L26.2 9.1M30.1 5.2L23.9 6.8M29.3 8.3L24.7 3.7M43 9.6L41 20.4M47.2 13.1L36.8 16.9M46.2 18.5L37.8 11.5M57 4.5L57 11.5M60 6.2L54 9.8M60 9.8L54 6.2M59.8 47.9L58.2 54.1M62.1 50.2L55.9 51.8M61.3 53.3L56.7 48.7"/><path class="cup" d="M44 28C59 25 58 44 41 43M5 56H49"/><path class="fill" d="M10 23H44L41 43Q40 49 34 49H20Q14 49 13 43Z"/><path class="tail" d="M17 36L26 38 25 53Q20 55 15 52Z"/><path class="scarf" d="M8.5 28Q27 35 45.5 28L44 37.5Q27 44 10 37.5Z"/><path class="stripe" d="M16 44.5Q20 46.5 25.5 45.5M15.5 49Q20 51 25.2 50M33 32.5L32.3 41M39 31L38 39.5"/></svg>
+<p><strong>This cup has gone cold.</strong> It was written in {{ .Date.Year }}{{ with .Params.cold }}. {{ . | $.RenderString }}{{ else }}, so some details may be out of date.{{ end }}</p>
+</div>
 {{- end }}
 {{ .Content }}
 </article>
