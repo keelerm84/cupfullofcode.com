@@ -66,7 +66,7 @@ fell between Monday and Friday.
 
 That lead me to:
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun my/org-find-previous-workday ()
   (let* ((time (time-subtract (current-time) (seconds-to-time 86400)))
          (workdays '("Monday" "Tuesday" "Wednesday" "Thursday" "Friday")))
@@ -88,7 +88,7 @@ of these three functions is to return a list of all the headers in the org file
 with a level I specified. If I don't specify a level, it will return all header
 levels.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun my/org-should-include-current (level)
   (progn
     (if (and
@@ -124,7 +124,7 @@ At this point, I had all the data I needed to quickly generate my scrum
 message. All that was left was to hook it together, open a temp buffer with the
 formatted results, and then start filling in the current day's goals.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun my/org-outline-create-scrum-message ()
   (interactive)
   (let* ((previous (my/org-find-previous-workday)))

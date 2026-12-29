@@ -57,7 +57,7 @@ cached by projectile, it removes it from the cache.
 **NOTE** This defadvice function is no longer necessary.  This functionality has
  now been incorporated into projectile.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defadvice delete-file (before purge-from-projectile-cache (filename &optional trash))
   (if (and (projectile-project-p) projectile-enable-caching)
       (let* ((project-root (projectile-project-root))

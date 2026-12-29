@@ -181,7 +181,7 @@ use of them. This snippet will generate the skeleton for a PHP class, including
 the namespace at the top. As all of the building blocks have been covered
 earlier in this post, I'll just briefly touch on each portion.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun find-git-repo (dir)
   (if (string= "/" dir)
       nil
@@ -196,7 +196,7 @@ repository. If it doesn't find it, it keeps looking up the directory structure
 until it either succeeds, or reaches the root. If it finds it, we return that
 directory. Otherwise, we'll return nil.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun find-project-root ()
   (interactive)
   (if (ignore-errors (eproject-root))
@@ -210,7 +210,7 @@ project's root directory. As I use
 check to see if the `eproject-root` variable is defined. If it isn't, I'll fall
 back to looking for a git repo.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun file-path-to-namespace ()
   (interactive)
   (let (

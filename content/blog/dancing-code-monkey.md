@@ -38,7 +38,7 @@ interactively a set number of times by issuing the standard prefix arguments
 prior to invoking the function ( e.g. C-u 100 M-x dance-monkey ) or watch him
 shake his groove thing on YouTube.
 
-{{< highlight lisp >}}
+{{< highlight emacs-lisp >}}
 (defun insert-monkey (num)
   (interactive "P")
   (erase-buffer)

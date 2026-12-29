@@ -132,10 +132,13 @@ h1 + .prose { margin-top: 24px; }
   .highlight button { opacity: 0; }
   .highlight:hover button, .highlight button:focus-visible { opacity: 1; }
 }
-.highlight :is(.k, .kd, .kn, .kr, .kt, .nb, .ow, .kc) { color: #ffc9a8; }
-.highlight :is(.s, .s1, .s2, .sb, .ss, .se, .sh, .m, .mi, .mf) { color: #b9f0c8; }
-.highlight :is(.nf, .nc, .nv, .nx, .vi, .na) { color: #ffb3c7; }
-.highlight :is(.c, .c1, .cm, .ch, .cp) { color: #c4c4cc; }
+.highlight :is(.p, .o) { color: #dfbccb; }
+.highlight :is(.c, .c1, .cm, .ch, .cp, .cs, .sd) { color: #c9a0b4; font-style: italic; }
+.highlight :is(.k, .kd, .kn, .kr, .kt, .kc, .ow, .nb, .nt) { color: #ffb454; }
+.highlight :is(.nf, .nc, .nx, .na, .fm) { color: #7fd8ff; }
+.highlight :is(.nv, .vi) { color: #ffd3df; }
+.highlight :is(.s, .s1, .s2, .sb, .ss, .se, .sh) { color: #a5e88f; }
+.highlight :is(.m, .mi, .mf, .no) { color: #cdb0ff; }
 
 .band-pale { background: var(--pale); }
 .pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 48px; padding-block: 40px; }
