@@ -94,7 +94,9 @@ button { min-height: 44px; font: 600 16px/1 Figtree, system-ui, sans-serif; curs
 .reading aside { flex: none; width: 280px; position: sticky; top: 24px; }
 .left { margin-bottom: 28px; }
 .left .mug { width: 170px; }
-.left p { margin: 12px 0 0; font: 500 24px/1.2 var(--head); }
+.left p { margin: 12px 0 0; font: 500 24px/29px var(--head); }
+/* Same height as the line it replaces, so the card below does not jump. */
+.left .more { font-size: 20px; }
 .tortugas { display: block; padding: 18px 20px 20px; border-radius: 12px; background: var(--field); color: var(--on); font-size: 16px; line-height: 1.45; text-decoration: none; }
 .tortugas img { display: block; width: 100%; }
 .tortugas strong { display: block; margin: 14px 0 6px; font: 800 21px/1.15 var(--head); }

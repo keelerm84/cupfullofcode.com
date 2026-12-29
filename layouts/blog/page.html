@@ -15,7 +15,8 @@
 {{- end }}
 {{ .Content }}
 </article>
-<aside><div class="left" data-mug data-minutes="{{ .ReadingTime }}" data-fill="{{ partial "fill.html" . }}">{{ partial "mug.html" . }}<p data-left>{{ .ReadingTime }} minute read</p></div>
+<aside><div class="left" data-mug data-minutes="{{ .ReadingTime }}" data-fill="{{ partial "fill.html" . }}">{{ partial "mug.html" . }}<p data-left>{{ .ReadingTime }} minute read</p>
+<p class="more" data-more hidden>Still thirsty? {{ with .NextInSection }}<a href="{{ .RelPermalink }}" title="{{ .Title }}">Read another</a>{{ else }}<a href="/blog/">Read another</a>{{ end }}</p></div>
 {{ partial "tortugas.html" . }}</aside>
 </div>
 </div>

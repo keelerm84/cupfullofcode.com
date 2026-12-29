@@ -3,6 +3,7 @@ const mug = document.querySelector("[data-mug]");
 const article = document.querySelector("[data-article]");
 const coffee = mug.querySelector(".coffee");
 const label = mug.querySelector("[data-left]");
+const more = mug.querySelector("[data-more]");
 const minutes = Number(mug.dataset.minutes);
 const bottom = Number(coffee.getAttribute("y")) + Number(coffee.getAttribute("height"));
 const start = Number(coffee.getAttribute("height"));
@@ -14,7 +15,9 @@ const drain = () => {
   coffee.setAttribute("height", start * left);
   coffee.setAttribute("y", bottom - start * left);
   const mins = Math.ceil(minutes * left);
-  label.textContent = mins ? `${mins} minute${mins === 1 ? "" : "s"} left` : "All done. Refill?";
+  label.textContent = `${mins} minute${mins === 1 ? "" : "s"} left`;
+  label.hidden = mins === 0;
+  more.hidden = mins > 0;
 };
 addEventListener("scroll", drain, { passive: true });
 addEventListener("resize", drain);
