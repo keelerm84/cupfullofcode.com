@@ -6,7 +6,7 @@
 {{- range $pager.PageGroups }}
 <section class="year"><h2>{{ .Key }}</h2><div class="sips">
 {{- range .Pages }}
-<article class="sip prose"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p class="quiet">{{ .Date.Format "January 2" }}</p>{{ .Content }}</article>
+<article class="sip prose"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "draft.html" . }}</h3><p class="quiet">{{ .Date.Format "January 2" }}</p>{{ .Content }}</article>
 {{- end }}
 </div></section>
 {{- end }}

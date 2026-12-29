@@ -5,7 +5,7 @@
 {{ end }}
 {{ define "main" }}
 <div class="wrap section">
-<h1>{{ .Title }}</h1>
+<h1>{{ .Title }}{{ partial "draft.html" . }}</h1>
 <p class="quiet">{{ .Date.Format "January 2, 2006" }}{{ range .GetTerms "tags" }} <a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
 <div class="reading">
 <article class="prose" data-article>
@@ -19,7 +19,7 @@
 </div>
 </div>
 <nav class="band-pale" aria-label="More posts"><div class="wrap pager">
-{{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Previous cup</span><strong>{{ .Title }}</strong></a>{{ end }}
-{{- with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Next cup</span><strong>{{ .Title }}</strong></a>{{ end }}
+{{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Previous cup</span><strong>{{ .Title }}{{ partial "draft.html" . }}</strong></a>{{ end }}
+{{- with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Next cup</span><strong>{{ .Title }}{{ partial "draft.html" . }}</strong></a>{{ end }}
 </div></nav>
 {{ end }}

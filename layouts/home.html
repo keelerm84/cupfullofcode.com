@@ -20,7 +20,7 @@
 <p class="quiet">Longer posts. The fuller the mug, the longer the read.</p>
 <ul class="cups">
 {{- range first 6 (where site.RegularPages "Section" "blog") }}
-<li><a href="{{ .RelPermalink }}">{{ partial "mug.html" . }}<span><strong>{{ .Title }}</strong><span class="quiet">{{ .Date.Format "January 2006" }}, {{ partial "minutes.html" . }}</span></span></a></li>
+<li><a href="{{ .RelPermalink }}">{{ partial "mug.html" . }}<span><strong>{{ .Title }}{{ partial "draft.html" . }}</strong><span class="quiet">{{ .Date.Format "January 2006" }}, {{ partial "minutes.html" . }}</span></span></a></li>
 {{- end }}
 </ul>
 <p><a class="more" href="/blog/">See the whole mug shelf</a></p>
@@ -29,7 +29,7 @@
 <section class="band-coffee"><div class="wrap section">
 <h2>Sips</h2>
 <p>Just a taste. <a href="/sips/">All sips</a></p>
-<div class="three">{{ range first 3 . }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ .Content }}</article>{{ end }}</div>
+<div class="three">{{ range first 3 . }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "draft.html" . }}</h3>{{ .Content }}</article>{{ end }}</div>
 </div></section>
 {{- end }}
 {{- with hugo.Data.projects }}

@@ -2,7 +2,7 @@
 {{- range .GroupByDate "2006" }}
 <section class="year"><h2>{{ .Key }}</h2><ul class="shelf">
 {{- range .Pages }}
-<li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><span class="quiet">{{ .Date.Format "January 2" }}, {{ partial "minutes.html" . }}</span>{{ partial "mug.html" . }}</a></li>
+<li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}{{ partial "draft.html" . }}</strong><span class="quiet">{{ .Date.Format "January 2" }}, {{ partial "minutes.html" . }}</span>{{ partial "mug.html" . }}</a></li>
 {{- end }}
 </ul></section>
 {{- end }}
