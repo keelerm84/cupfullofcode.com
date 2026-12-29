@@ -28,7 +28,7 @@
 {{- with (site.GetPage "/sips").RegularPages }}
 <section class="band-coffee"><div class="wrap section">
 <h2>Sips</h2>
-<p>Short notes, no polish. <a href="/sips/">All sips</a></p>
+<p>Just a taste. <a href="/sips/">All sips</a></p>
 <div class="three">{{ range first 3 . }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ .Content }}</article>{{ end }}</div>
 </div></section>
 {{- end }}

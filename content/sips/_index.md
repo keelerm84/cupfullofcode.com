@@ -1,4 +1,4 @@
 +++
 title = "Sips"
-description = "Short notes, no polish."
+description = "Just a taste."
 +++
